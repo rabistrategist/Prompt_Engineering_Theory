@@ -1,0 +1,150 @@
+Prompt Engineering Using LLM:
+
+Zero-Shot Prompting:
+Meaning:
+You ask the model to do something without giving any examples.
+The model relies only on its training.
+Example:
+Prompt:
+Classify the sentiment of this review:
+"The battery life is amazing but the camera quality is disappointing."
+Output:
+Mixed / Neutral
+You didn’t give any example of how classification should look.
+That’s Zero-shot prompting.
+
+
+Few-Shot Prompting
+Meaning:
+You give a few examples first, then ask the model to follow the same pattern.
+Example:
+Prompt:
+Review: "The phone is very fast and smooth."
+Sentiment: Positive
+Review: "The screen cracked in two days."
+Sentiment: Negative
+Review: "Battery is good but speaker is average."
+Sentiment: ?
+
+Output: 
+Mixed Sentiment
+I have given 2 examples before asking the real question. That’s Few shot prompting. Few-shot improves accuracy because the model understands your expected format.
+
+
+Iterative Prompting
+Meaning:
+You improve your prompt step-by-step based on previous output. You refine until you get better results.
+Step 1 (Basic Prompt)
+Summarize this review:
+"The phone has great battery life, decent performance, but poor camera quality."
+Output:
+The phone has good battery and performance but poor camera.
+Step 2 (Refined Prompt)
+Summarize this review in 5 words only.
+Output:
+Good battery, poor camera.
+Step 3 (More Refined)
+Summarize this review in exactly 5 words and make it professional.
+Output:
+Strong battery, weak camera quality.
+This step-by-step improvement is Iterative Prompting.
+
+
+Delimiters
+Meaning:
+Special symbols used to clearly separate instructions from data.
+Common delimiters:
+    • """ text """
+    • ``` text ```
+    • ### text ###
+    • xml tags 
+They help the model understand boundaries.
+Example 1:
+Without delimiter:
+Summarize this review The phone is fast but the battery drains quickly.
+Better with delimiter:
+Summarize the following review:
+"""
+The phone is fast but the battery drains quickly.
+"""
+Why use """?
+Because it clearly tells the model:
+“This part is the actual text.”
+Delimiters reduce confusion and improve clarity.
+Example 2  Using Triple Backticks:
+Classify the sentiment of the review below:
+```
+The phone performance is excellent but it overheats quickly.
+```
+This clearly separates review from instruction.
+Example 3  Using XML Style Tags:
+Summarize the text inside the <review> tags.
+<review>
+The battery lasts two days, but the speaker volume is very low.
+</review>
+XML-style tags are very useful in structured prompts.
+Example 4  Using Hash Symbols ###:
+Rewrite the review professionally:
+
+###
+This phone is trash and not worth the money.
+###
+The model focuses only on the text inside ###.
+
+
+Inferring
+Meaning:
+The model reads text and figures out hidden meaning (like sentiment, emotion, intent).
+Example
+Review:
+"I had to charge this phone three times a day. Very frustrating."
+Prompt:
+What is the user's emotion?
+Output:
+Frustration / Dissatisfaction
+The word "frustrating" shows emotion.
+The model infers meaning from text.
+
+
+Transformation
+Meaning:
+Changing text from one form to another.
+Examples:
+    • Translate
+    • Change tone
+    • Convert format
+    • Rewrite professionally
+Example
+Original Review:
+"The battery sucks and the camera is trash."
+Prompt:
+Rewrite this review in a professional tone.
+Output:
+The battery performance is unsatisfactory and the camera quality needs improvement.
+Same meaning but Different style. That’s Transformation.
+
+
+Expanding
+Meaning:
+Taking short text and making it more detailed.
+Example
+Original:
+The phone is good.
+Prompt:
+Expand this into a detailed 3-sentence review.
+Output:
+The phone performs very well in daily use. The battery life easily lasts a full day. The performance is smooth and reliable for multitasking.
+Short but Detailed. That’s Expanding.
+
+
+Summarization
+Meaning:
+Making long text shorter while keeping main idea.
+Example
+Original:
+The phone has excellent battery life that lasts up to two days. The display is bright and clear. However, the camera struggles in low light and the speakers are not very loud.
+Prompt:
+Summarize in one sentence.
+Output:
+The phone has great battery and display but weak camera and speakers.
+Long but Short. That’s Summarization.
